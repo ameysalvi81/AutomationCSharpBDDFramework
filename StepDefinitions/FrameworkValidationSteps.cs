@@ -1,6 +1,7 @@
-﻿using AutomationFramework_CSharpDotNetCoreNUnitBDD.Pages;
+﻿using AutomationFramework_CSharpDotNetCoreNUnitBDD.Context;
+using AutomationFramework_CSharpDotNetCoreNUnitBDD.Factory;
+using AutomationFramework_CSharpDotNetCoreNUnitBDD.Pages;
 using AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities;
-using AutomationFramework_CSharpDotNetCoreNUnitBDD.Context;
 using Reqnroll;
 
 
@@ -10,13 +11,17 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.StepDefinitions
     public class FrameworkValidationSteps
     {
 
-        private readonly ApplicationPage applicationPage = new ApplicationPage();
+        private readonly ApplicationPage applicationPage;
         private readonly FrameworkContext frameworkContext;
+        private readonly PageObjectManager pageObjectManager;
 
-        public FrameworkValidationSteps(ScenarioContext scenarioContext)
-        {
-            frameworkContext = new FrameworkContext(scenarioContext);
-        }
+public FrameworkValidationSteps(ScenarioContext scenarioContext)
+{
+    frameworkContext = new FrameworkContext(scenarioContext);
+
+    pageObjectManager = new PageObjectManager();
+    applicationPage = pageObjectManager.GetApplicationPage();
+}
 
         [Given("application is launched")]
         public void GivenApplicationIsLaunched()
