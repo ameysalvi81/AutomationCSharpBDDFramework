@@ -3,21 +3,16 @@ using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Edge;
 using OpenQA.Selenium.Firefox;
 using AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Drivers;
 
     public static class DriverFactory
     {
-        private static IWebDriver driver;
+    private static readonly ThreadLocal<IWebDriver> driver = new();
 
-        public static IWebDriver GetDriver()
+    public static IWebDriver GetDriver()
         {
-            if (driver == null)
+            if (driver.Value == null)
             {
                 string browser = ConfigReader.GetBrowser().ToLower();
                 bool headless = ConfigReader.GetHeadless();
@@ -33,7 +28,7 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Drivers;
                             chromeOptions.AddArgument("--headless=new");
                             chromeOptions.AddArgument($"--window-size={width},{height}");
                         }
-                        driver = new ChromeDriver(chromeOptions);
+                        driver.Value = new ChromeDriver(chromeOptions);
                         break;
 
                     case "edge":
@@ -43,7 +38,7 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Drivers;
                             edgeOptions.AddArgument("--headless=new");
                             edgeOptions.AddArgument($"--window-size={width},{height}");
                         }
-                        driver = new EdgeDriver(edgeOptions);
+                        driver.Value = new EdgeDriver(edgeOptions);
                         break;
 
                     case "firefox":
@@ -54,11 +49,11 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Drivers;
                             firefoxOptions.AddArgument("--headless");
                         }
 
-                        driver = new FirefoxDriver(firefoxOptions);
+                        driver.Value = new FirefoxDriver(firefoxOptions);
 
                         if (headless)
                         {
-                            driver.Manage().Window.Size = new System.Drawing.Size(width, height);
+                            driver.Value.Manage().Window.Size = new System.Drawing.Size(width, height);
                         }
                         break;
                     default:
@@ -67,20 +62,20 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Drivers;
 
                 if (!headless)
                 {
-                    driver.Manage().Window.Maximize();
+                    driver.Value.Manage().Window.Maximize();
                 }
 
-                driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(ConfigReader.GetImplicitWait());
+                driver.Value.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(ConfigReader.GetImplicitWait());
             }
-            return driver;
+            return driver.Value;
         }
 
         public static void QuitDriver()
         {
-            if (driver != null)
+            if (driver.Value != null)
             {
-                driver.Quit();
-                driver = null;
+                driver.Value.Quit();
+                driver.Value = null;
             }
         }
     }

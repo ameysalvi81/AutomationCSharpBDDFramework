@@ -6,7 +6,7 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Pages
 {
     public class BasePage
     {
-        protected IWebDriver driver;
+        protected readonly IWebDriver driver;
 
         public BasePage(IWebDriver driver)
         {
@@ -76,5 +76,26 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Pages
             IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
             js.ExecuteScript("arguments[0].scrollIntoView(true);", element);
         }
+
+        protected void Check(By locator)
+        {
+            IWebElement element = WaitUtility.WaitForVisibility(driver, locator, 10);
+
+            if (!element.Selected)
+            {
+                element.Click();
+            }
+        }
+
+        protected void Uncheck(By locator)
+        {
+            IWebElement element = WaitUtility.WaitForVisibility(driver, locator, 10);
+
+            if (element.Selected)
+            {
+                element.Click();
+            }
+        }
+
     }
 }

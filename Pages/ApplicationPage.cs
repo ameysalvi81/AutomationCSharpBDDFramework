@@ -12,7 +12,7 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Pages
 
         public void LaunchApplication()
         {
-            driver.Navigate().GoToUrl(ConfigReader.GetUrl());
+            driver.Navigate().GoToUrl(ConfigReader.GetBaseUrl());
         }
 
         public string GetPageTitle()

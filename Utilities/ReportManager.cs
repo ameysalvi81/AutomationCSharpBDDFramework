@@ -6,7 +6,6 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities;
 public static class ReportManager
 {
     private static ExtentReports extent;
-    public static ExtentTest test;
 
     public static ExtentReports GetInstance()
     {

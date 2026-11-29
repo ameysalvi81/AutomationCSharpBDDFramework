@@ -1,7 +1,6 @@
 ﻿using AutomationFramework_CSharpDotNetCoreNUnitBDD.Drivers;
 using AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities;
 using AventStack.ExtentReports;
-using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
 using Reqnroll;
@@ -26,7 +25,7 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Hooks
         {
             ReportTestManager.SetTest(extent.CreateTest(scenarioContext.ScenarioInfo.Title));
 
-            log = LoggerManager.GetLogger();
+            log = LoggerManager.GetLogger<Hooks>();
             log.Information("Starting Browser Setup");
 
             DriverFactory.GetDriver();

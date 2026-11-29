@@ -1,9 +1,4 @@
 ﻿using Serilog;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities
 {
@@ -17,9 +12,9 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities
             Log.Logger = new LoggerConfiguration().WriteTo.File(logPath).CreateLogger();
         }
 
-        public static ILogger GetLogger()
+        public static ILogger GetLogger<T>()
         {
-            return Log.Logger;
+            return Log.ForContext<T>();
         }
 
     }

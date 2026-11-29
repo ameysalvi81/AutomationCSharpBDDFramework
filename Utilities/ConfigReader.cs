@@ -6,11 +6,11 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities
     {
         private static IConfigurationRoot config;
 
+        private static readonly string environment =
+            Environment.GetEnvironmentVariable("ENVIRONMENT") ?? "Test";
+
         static ConfigReader()
         {
-            string environment =
-                Environment.GetEnvironmentVariable("ENVIRONMENT") ?? "Test";
-
             config = new ConfigurationBuilder()
                 .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                 .AddJsonFile($"appsettings.{environment}.json", optional: false)
@@ -22,7 +22,7 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities
             return config["Browser"];
         }
 
-        public static string GetUrl()
+        public static string GetBaseUrl()
         {
             return config["Url"];
         }
@@ -45,6 +45,11 @@ namespace AutomationFramework_CSharpDotNetCoreNUnitBDD.Utilities
         public static int GetWindowHeight()
         {
             return int.Parse(config["WindowHeight"]);
+        }
+
+        public static string GetEnvironment()
+        {
+            return environment;
         }
     }
 }
